@@ -1,0 +1,16 @@
+{
+  "name": "india-payroll-calculator",
+  "version": "1.0.0",
+  "description": "India payroll calculator: PF, ESI, gratuity, bonus, income tax and take-home pay under the 2025 Labour Codes and the ₹25,000 PF ceiling.",
+  "type": "module",
+  "main": "src/index.js",
+  "exports": "./src/index.js",
+  "files": ["src"],
+  "scripts": { "test": "node --test test/*.test.js" },
+  "keywords": ["india", "payroll", "salary", "pf", "epf", "esi", "gratuity", "ctc", "take-home", "labour-codes", "income-tax", "calculator", "hr", "eor"],
+  "author": "Anurag Kamboj (https://anuragkamboj.com)",
+  "homepage": "https://anurag0006.github.io/india-payroll-calculator/",
+  "repository": { "type": "git", "url": "https://github.com/anurag0006/india-payroll-calculator.git" },
+  "license": "MIT",
+  "engines": { "node": ">=18" }
+}

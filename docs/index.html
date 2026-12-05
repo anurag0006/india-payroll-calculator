@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>India Payroll Calculator 2026: PF, ESI, Gratuity &amp; Take-Home Pay</title>
+  <meta name="description" content="Free India payroll calculator for 2026: employer cost, PF (₹25,000 ceiling), ESI, gratuity, statutory bonus, income tax (new regime) and take-home pay under the Labour Codes." />
+  <link rel="canonical" href="https://anurag0006.github.io/india-payroll-calculator/" />
+  <meta property="og:title" content="India Payroll Calculator 2026: PF, ESI, Gratuity & Take-Home Pay" />
+  <meta property="og:description" content="Employer cost and take-home pay for any salary in India, after the 2025 Labour Codes and the ₹25,000 PF ceiling." />
+  <meta property="og:type" content="website" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "India Payroll Calculator",
+    "url": "https://anurag0006.github.io/india-payroll-calculator/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "author": { "@type": "Person", "name": "Anurag Kamboj", "url": "https://anuragkamboj.com/about" },
+    "isAccessibleForFree": true
+  }
+  </script>
+  <style>
+    :root { --ink:#16161d; --muted:#5c5c6b; --line:#e5e3ee; --brand:#6e3ad8; --bg:#fafafc; --ok:#0f7a4f; }
+    * { box-sizing: border-box; }
+    body { margin:0; font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; color:var(--ink); background:var(--bg); }
+    main { max-width: 980px; margin: 0 auto; padding: 40px 20px 60px; }
+    h1 { font-size: clamp(28px,4vw,42px); line-height:1.1; margin:0 0 12px; }
+    h2 { font-size: 22px; margin: 40px 0 12px; }
+    p.lead { color: var(--muted); font-size: 18px; max-width: 720px; }
+    .grid { display:grid; grid-template-columns: 1fr 1.2fr; gap: 20px; margin-top: 28px; }
+    @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
+    .card { background:#fff; border:1px solid var(--line); border-radius:16px; padding:24px; }
+    label { display:block; font-size:12px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); margin:16px 0 6px; }
+    input[type=number], select { width:100%; padding:10px 12px; border:1px solid #cfcbe0; border-radius:10px; font-size:16px; }
+    .check { display:flex; gap:8px; align-items:center; margin-top:14px; font-size:15px; }
+    .big { font-size: 34px; font-weight: 800; margin: 4px 0 12px; }
+    table { width:100%; border-collapse: collapse; font-size: 15px; }
+    td { padding: 7px 0; border-bottom: 1px solid var(--line); }
+    td:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+    tr.total td { font-weight: 800; border-bottom: 0; }
+    .two { display:grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 520px) { .two { grid-template-columns: 1fr; } }
+    .note { font-size: 13px; color: var(--muted); }
+    .cta { margin-top: 36px; padding: 22px 24px; border-radius: 16px; background: #f1ecfd; }
+    a { color: var(--brand); }
+    code { background:#f0eef7; padding:1px 5px; border-radius:5px; font-size: 14px; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>India Payroll Calculator 2026</h1>
+  <p class="lead">Enter a monthly gross salary to see the employer's total cost (PF, ESI, gratuity, bonus) and the employee's take-home pay after PF, Professional Tax and income tax. Updated for the 2025 Labour Codes and the ₹25,000 PF wage ceiling (from 17 September 2026).</p>
+
+  <div class="grid">
+    <form class="card" id="f" onsubmit="return false">
+      <label for="gross">Monthly gross salary (₹)</label>
+      <input id="gross" type="number" min="0" step="1000" value="100000" />
+      <label for="basic">Basic + DA as % of gross</label>
+      <select id="basic">
+        <option value="0.5" selected>50% (Labour Codes minimum)</option>
+        <option value="0.6">60%</option>
+        <option value="0.7">70%</option>
+      </select>
+      <label for="pt">Professional Tax per month (₹)</label>
+      <input id="pt" type="number" min="0" max="300" value="200" />
+      <label for="ins">Health insurance per month (₹, employer)</label>
+      <input id="ins" type="number" min="0" step="100" value="0" />
+      <div class="check"><input id="full" type="checkbox" /><label for="full" style="margin:0;text-transform:none;letter-spacing:0;font-size:15px;color:var(--ink);font-weight:500">PF on full wages (not capped at ₹25,000)</label></div>
+    </form>
+
+    <div class="card" aria-live="polite">
+      <div class="two">
+        <div><div class="note">Employer's total cost / month</div><div class="big" id="cost"></div></div>
+        <div><div class="note">Employee take-home / month</div><div class="big" id="home" style="color:var(--ok)"></div></div>
+      </div>
+      <table id="er"></table>
+      <h2 style="margin-top:24px;font-size:17px">Employee deductions</h2>
+      <table id="ee"></table>
+    </div>
+  </div>
+
+  <h2>How it's calculated</h2>
+  <ul>
+    <li><b>Wages</b> (for PF and gratuity) = basic + DA, at least 50% of gross under the Code on Wages.</li>
+    <li><b>PF</b>: 12% employer + 12% employee, on wages up to ₹25,000 a month unless you choose full wages. EDLI 0.5% and admin 0.5% (employer).</li>
+    <li><b>ESI</b>: 3.25% employer + 0.75% employee, only if gross is ₹21,000 a month or less.</li>
+    <li><b>Statutory bonus</b>: 8.33% of ₹7,000 for employees with wages up to ₹21,000 a month.</li>
+    <li><b>Gratuity</b>: provisioned at 15/26 of a month's wages per year (≈4.81% of wages).</li>
+    <li><b>Income tax</b>: new regime slabs, ₹75,000 standard deduction, section 87A rebate up to ₹12 lakh taxable income with marginal relief, 4% cess. No surcharge.</li>
+  </ul>
+  <p class="note">An estimate for planning, not payroll or tax advice. Open source (MIT): <a href="https://github.com/anurag0006/india-payroll-calculator">github.com/anurag0006/india-payroll-calculator</a>.</p>
+
+  <div class="cta">
+    <b>Hiring in India from the US, UK, Canada or Australia?</b> See the full <a href="https://anuragkamboj.com/employer-of-record-india/cost">cost of employing someone in India through an employer of record</a>, or read <a href="https://anuragkamboj.com/employer-of-record-india/labour-law">India labour law for foreign employers</a>.
+  </div>
+</main>
+<script type="module">
+  import { payroll } from "./payroll.js";
+  const $ = (id) => document.getElementById(id);
+  const inr = (n) => "₹" + Math.round(n).toLocaleString("en-IN");
+  const rows = (el, list) => { el.innerHTML = list.map(([k, v, t]) => `<tr class="${t ? "total" : ""}"><td>${k}</td><td>${inr(v)}</td></tr>`).join(""); };
+  function run() {
+    const gross = Number($("gross").value) || 0;
+    const opts = { basicShare: Number($("basic").value), pfOnFullWages: $("full").checked, professionalTaxMonthly: Number($("pt").value) || 0, healthInsuranceMonthly: Number($("ins").value) || 0 };
+    const r = payroll(gross, opts);
+    const e = r.employer, d = r.employee;
+    $("cost").textContent = inr(e.totalCost);
+    $("home").textContent = inr(d.takeHome);
+    rows($("er"), [["Gross salary", gross], ["Employer PF (12%)", e.pf], ["EDLI + PF admin", e.edli + e.pfAdmin], ["ESI (3.25%)", e.esi], ["Statutory bonus", e.bonus], ["Gratuity provision", e.gratuity], ["Health insurance", e.healthInsurance], ["Total employer cost", e.totalCost, true]]);
+    rows($("ee"), [["Employee PF (12%)", d.pf], ["ESI (0.75%)", d.esi], ["Professional Tax", d.professionalTax], ["Income tax (TDS)", d.incomeTax], ["Take-home pay", d.takeHome, true]]);
+  }
+  $("f").addEventListener("input", run);
+  run();
+</script>
+</body>
+</html>
