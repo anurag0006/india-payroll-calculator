@@ -2,7 +2,7 @@
 
 A free, open-source India payroll calculator for 2026. Give it a monthly gross salary and it returns the employer's total cost (PF, EDLI, ESI, statutory bonus, gratuity) and the employee's take-home pay after PF, Professional Tax and income tax under the new regime. It follows India's Labour Codes (in force since 21 November 2025) and the PF wage ceiling of ₹25,000 a month (from 17 September 2026).
 
-**[Try the live calculator →](https://anurag0006.github.io/india-payroll-calculator/)**
+**Web calculator:** open [`docs/index.html`](docs/index.html) in a browser, or see the [EOR cost calculator](https://anuragkamboj.com/employer-of-record-india/cost) for the full cost of an employee in USD, GBP, CAD or AUD.
 
 Zero dependencies · ES module · Node 18+ and browsers · MIT licensed
 

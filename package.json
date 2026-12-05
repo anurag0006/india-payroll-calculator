@@ -9,7 +9,7 @@
   "scripts": { "test": "node --test test/*.test.js" },
   "keywords": ["india", "payroll", "salary", "pf", "epf", "esi", "gratuity", "ctc", "take-home", "labour-codes", "income-tax", "calculator", "hr", "eor"],
   "author": "Anurag Kamboj (https://anuragkamboj.com)",
-  "homepage": "https://anurag0006.github.io/india-payroll-calculator/",
+  "homepage": "https://github.com/anurag0006/india-payroll-calculator#readme",
   "repository": { "type": "git", "url": "https://github.com/anurag0006/india-payroll-calculator.git" },
   "license": "MIT",
   "engines": { "node": ">=18" }
